@@ -90,12 +90,13 @@ DEFAULT_MARGIN = 0
 # Any ffmpeg colour works: "black", "white", "0x1E1E1E", "#202020", etc.
 DEFAULT_BACKGROUND = "black"
 
-# Slide filename pattern. Matches "Slide - 1.png", "Slide - 12.png", and
-# is forgiving about spacing/case ("slide-3.PNG", "Slide -4.png").
-# The number in the (\d+) group is the slide number (1-indexed).
+# Slide filename pattern. Matches "Slide 01.png", "Slide 12.png", and
+# is forgiving about spacing/case ("slide01.PNG", "Slide  3.png").
+# The number in the (\d+) group is the slide number (1-indexed); leading
+# zeros are fine since it's parsed with int().
 # If your files are named differently, e.g. "page_01.png", change this to
 # something like r"^page_(\d+)\.png$".
-SLIDE_FILENAME_REGEX = re.compile(r"^slide\s*-\s*(\d+)\.png$", re.IGNORECASE)
+SLIDE_FILENAME_REGEX = re.compile(r"^slide\s*(\d+)\.png$", re.IGNORECASE)
 
 # Video encoding settings passed to ffmpeg's libx264 encoder.
 #   CRF:    quality. Lower = better & bigger. 18 is visually lossless-ish,
@@ -103,7 +104,7 @@ SLIDE_FILENAME_REGEX = re.compile(r"^slide\s*-\s*(\d+)\.png$", re.IGNORECASE)
 #   PRESET: speed vs. file size. "ultrafast" ... "veryfast" ... "medium" ...
 #           "veryslow". Slower presets give smaller files at the same CRF.
 DEFAULT_CRF = 20
-DEFAULT_PRESET = "veryfast"
+DEFAULT_PRESET = "medium"
 
 # Audio bitrate for the output (audio is taken from the camera file).
 DEFAULT_AUDIO_BITRATE = "192k"
