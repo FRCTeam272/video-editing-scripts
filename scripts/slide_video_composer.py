@@ -60,7 +60,7 @@ How it works (short version)
 import argparse      # command-line argument parsing
 import json          # reading the timestamp config file
 import os            # path handling
-import re            # matching slide filenames like "Slide - 3.png"
+import re            # matching slide filenames like "Slide 03.png"
 import shutil        # checking that ffmpeg/ffprobe exist
 import subprocess    # running ffmpeg/ffprobe
 import sys           # exiting with an error code
@@ -218,7 +218,7 @@ def find_slides(slides_dir):
     """
     Find all slide PNGs in slides_dir and return a dict:
         {slide_number: full_path}
-    e.g. {1: "/x/Slide - 1.png", 2: "/x/Slide - 2.png", ...}
+    e.g. {1: "/x/Slide 01.png", 2: "/x/Slide 02.png", ...}
 
     Slide numbers are 1-indexed, exactly as they appear in the filenames.
     Files that don't match SLIDE_FILENAME_REGEX are ignored.
@@ -234,7 +234,7 @@ def find_slides(slides_dir):
             slides[number] = os.path.abspath(os.path.join(slides_dir, name))
 
     if not slides:
-        fail(f"No files named like 'Slide - 1.png' found in {slides_dir}")
+        fail(f"No files named like 'Slide 01.png' found in {slides_dir}")
     return slides
 
 
@@ -321,7 +321,7 @@ def build_slide_schedule(slides, timestamps, video_duration):
     schedule = []
     for slide_number in range(1, slides_needed + 1):  # 1-indexed!
         if slide_number not in slides:
-            fail(f"Timing needs slide {slide_number}, but 'Slide - "
+            fail(f"Timing needs slide {slide_number}, but 'Slide "
                  f"{slide_number}.png' was not found in the slides folder.")
         start = boundaries[slide_number - 1]
         end = boundaries[slide_number]
@@ -343,12 +343,12 @@ def write_concat_playlist(schedule, playlist_path):
     timed slideshow. The file looks like:
 
         ffconcat version 1.0
-        file '/path/Slide - 1.png'
+        file '/path/Slide 01.png'
         duration 12.5
-        file '/path/Slide - 2.png'
+        file '/path/Slide 02.png'
         duration 52.5
         ...
-        file '/path/Slide - 4.png'     <- last file repeated (see below)
+        file '/path/Slide 04.png'     <- last file repeated (see below)
 
     The last entry is listed twice because of an ffmpeg quirk: the final
     "duration" line is otherwise ignored, so the last slide would only
@@ -491,7 +491,7 @@ def build_arg_parser():
     p.add_argument("camera",
                    help="Presenter camera video file (its audio is kept).")
     p.add_argument("slides_dir",
-                   help="Folder of PNGs named 'Slide - 1.png', 'Slide - 2.png', ...")
+                   help="Folder of PNGs named 'Slide 01.png', 'Slide 02.png', ...")
     p.add_argument("config",
                    help="JSON file with an array of timestamps at which to "
                         "advance to the next slide.")
