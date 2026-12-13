@@ -15,6 +15,15 @@ You don't need to know how to program to use these. You will type a few
 commands into a **terminal** (a window where you type commands instead of
 clicking). This guide walks you through each step.
 
+> **Credit required:** these scripts are free to use, but you **must give
+> credit to JakeGads and FRCTeam272** when you use them. This includes
+> any video you publish that was made with them. Putting this line in
+> your video description or end credits is enough:
+>
+> *Made with video-scripts by JakeGads and FRCTeam272*
+>
+> See [Credits and license](#credits-and-license) for details.
+
 ---
 
 ## Contents
@@ -29,6 +38,7 @@ clicking). This guide walks you through each step.
    - [frame_boost.py](#frame_boostpy--smoother-video)
    - [video_minifier.sh](#video_minifiersh--edit-friendly-copies-for-openshot)
 5. [Troubleshooting](#5-troubleshooting)
+6. [Credits and license](#credits-and-license)
 
 ---
 
@@ -489,3 +499,24 @@ PowerPoint and convert that file instead.
 **`LibreOffice not found`**
 Install LibreOffice ([Step 3](#step-3-install-libreoffice-only-for-powerpoint-files-on-maclinux)),
 or export your slides to PDF from PowerPoint/Keynote and convert the PDF.
+
+---
+
+## Credits and license
+
+Created by **JakeGads** and **FRCTeam272** (FRC Team 272).
+
+You're free to use, copy, change and share these scripts, **as long as
+you give credit to JakeGads and FRCTeam272**. That applies when you:
+
+- **publish or share a video or audio file made with these scripts.** Put
+  the credit in the description, the end credits, or anywhere viewers can
+  easily find it.
+- **share these scripts or a changed version of them.** Keep the
+  `LICENSE` file and include the credit.
+
+Suggested wording:
+
+> Made with video-scripts by JakeGads and FRCTeam272
+
+The full terms are in the [LICENSE](LICENSE) file.

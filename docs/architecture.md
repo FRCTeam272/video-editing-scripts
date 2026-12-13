@@ -123,6 +123,12 @@ Contracts you must keep in sync if you change one side:
    with optional decimals. They must strictly increase, and the first must
    be > 0. N timestamps = N+1 slides.
 
+## License
+
+`LICENSE` is MIT plus an attribution clause: any use, and any published
+media made with the scripts, must credit "JakeGads and FRCTeam272". Don't
+remove or weaken the credit notice in `LICENSE` or the root README.
+
 ## Repo hygiene notes
 
 - `.gitignore` ignores `*.mp4` and `*.json`, so sample media and timings
