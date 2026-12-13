@@ -1,0 +1,15 @@
+env/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.swp
+*.log
+*.bak
+*.tmp
+*.cache
+*.DS_Store
+*.mp4
+*.json
